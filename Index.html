@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Tahun Baru 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative, Playfair Display, dan Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Pengaturan Dasar & Tipografi */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at bottom, #111827 0%, #050814 55%, #020308 100%);
+            color: #f8fafc;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .font-display {
+            font-family: 'Cinzel Decorative', serif;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Canvas Kembang Api di Latar Belakang */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: auto;
+            cursor: crosshair;
+        }
+
+        /* Efek Teks Emas Berkilau */
+        .gold-text {
+            background: linear-gradient(
+                120deg,
+                #b8860b 0%,
+                #ffd700 20%,
+                #fff3b0 40%,
+                #d4af37 60%,
+                #ffd700 80%,
+                #aa771c 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+            filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.35));
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Kartu Glassmorphism Elegan */
+        .glass-card {
+            background: rgba(10, 15, 30, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7),
+                        inset 0 0 30px rgba(255, 215, 0, 0.05);
+        }
+
+        /* Ornamen Sudut Emas */
+        .corner-ornament {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border-color: rgba(255, 215, 0, 0.55);
+            pointer-events: none;
+        }
+
+        /* Animasi Muncul Kartu */
+        .fade-in-up {
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animasi Tombol Melayang */
+        .pulse-gold {
+            box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.55);
+            animation: pulseGold 2.4s infinite;
+        }
+
+        @keyframes pulseGold {
+            0% {
+                box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.55);
+            }
+            70% {
+                box-shadow: 0 0 0 14px rgba(250, 204, 21, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(250, 204, 21, 0);
+            }
+        }
+
+        /* Modal Transisi */
+        .modal-backdrop {
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center relative selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- Canvas Animasi Kembang Api -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Konten Utama -->
+    <main class="relative z-10 w-full max-w-2xl px-4 py-10 sm:px-6 flex flex-col items-center pointer-events-none">
+        
+        <!-- Kartu Ucapan Utama -->
+        <div class="glass-card rounded-3xl p-7 sm:p-12 w-full text-center relative fade-in-up pointer-events-auto">
+            <!-- Ornamen Sudut -->
+            <div class="corner-ornament top-4 left-4 border-t-2 border-l-2 rounded-tl-lg"></div>
+            <div class="corner-ornament top-4 right-4 border-t-2 border-r-2 rounded-tr-lg"></div>
+            <div class="corner-ornament bottom-4 left-4 border-b-2 border-l-2 rounded-bl-lg"></div>
+            <div class="corner-ornament bottom-4 right-4 border-b-2 border-r-2 rounded-br-lg"></div>
+
+            <!-- Label Atas -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/10 border border-amber-300/30 text-amber-200 text-xs sm:text-sm tracking-[0.2em] uppercase mb-5">
+                <i class="fa-solid fa-sparkles text-amber-300"></i>
+                <span>Edisi Spesial</span>
+                <i class="fa-solid fa-sparkles text-amber-300"></i>
+            </div>
+
+            <!-- Judul Utama -->
+            <h2 class="font-serif-elegant text-lg sm:text-2xl text-amber-100/90 tracking-wide mb-1">
+                Selamat Tahun Baru
+            </h2>
+            <h1 class="font-display text-6xl sm:text-8xl font-black gold-text tracking-wider leading-none my-2 select-none">
+                2027
+            </h1>
+
+            <!-- Garis Pemisah Elegan -->
+            <div class="flex items-center justify-center gap-3 my-6">
+                <div class="h-px w-16 sm:w-24 bg-gradient-to-r from-transparent to-amber-400/70"></div>
+                <i class="fa-solid fa-star text-amber-300 text-xs"></i>
+                <div class="h-px w-16 sm:w-24 bg-gradient-to-l from-transparent to-amber-400/70"></div>
+            </div>
+
+            <!-- Nama Penerima Dinamis -->
+            <div class="mb-6">
+                <p class="text-slate-300 text-xs sm:text-sm uppercase tracking-[0.25em] mb-2">
+                    Teruntuk
+                </p>
+                <div id="recipientNameDisplay" class="font-serif-elegant text-3xl sm:text-5xl font-bold text-white drop-shadow-[0_0_15px_rgba(255,215,0,0.4)] break-words px-2">
+                    Sahabat
+                </div>
+            </div>
+
+            <!-- Pesan Doa & Harapan -->
+            <p class="text-slate-200/90 text-sm sm:text-base leading-relaxed max-w-lg mx-auto mb-7 font-light">
+                Semoga lembaran baru di tahun 2027 ini membawa kebahagiaan yang melimpah, kesehatan yang prima, kedamaian hati, serta kesuksesan di setiap langkah dan impian yang diperjuangkan.
+            </p>
+
+            <!-- Nama Pengirim (Opsional jika ada parameter &from=) -->
+            <div id="senderContainer" class="hidden pt-4 border-t border-amber-400/20 max-w-xs mx-auto">
+                <p class="text-xs text-amber-200/70 uppercase tracking-widest mb-1">Salam hangat dari,</p>
+                <p id="senderNameDisplay" class="font-serif-elegant text-lg sm:text-xl text-amber-300 italic font-medium"></p>
+            </div>
+
+            <!-- Petunjuk Interaktif -->
+            <p class="text-[11px] sm:text-xs text-slate-400/80 mt-6 flex items-center justify-center gap-1.5">
+                <i class="fa-regular fa-hand-pointer text-amber-300/70"></i>
+                <span>Ketuk layar di mana saja untuk menyalakan kembang api</span>
+            </p>
+        </div>
+
+        <!-- Tombol Aksi Utama (Buat & Bagikan Link) -->
+        <div class="mt-8 pointer-events-auto fade-in-up" style="animation-delay: 0.35s;">
+            <button id="openModalBtn" class="pulse-gold group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-bold text-sm sm:text-base shadow-xl hover:brightness-110 active:scale-95 transition-all duration-200 cursor-pointer">
+                <i class="fa-solid fa-share-nodes text-base group-hover:rotate-12 transition-transform"></i>
+                <span>Buat & Bagikan Link</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer Kecil -->
+    <footer class="relative z-10 pb-6 text-center text-xs text-slate-400/70 pointer-events-none">
+        &copy; 2027 • Dibuat dengan hangat untuk merayakan Tahun Baru
+    </footer>
+
+    <!-- Modal / Panel Pembuat Link -->
+    <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop opacity-0 transition-opacity duration-300">
+        <div id="modalCard" class="glass-card rounded-3xl w-full max-w-md p-6 sm:p-7 relative transform scale-95 transition-transform duration-300 border border-amber-400/40">
+            
+            <!-- Tombol Tutup -->
+            <button id="closeModalBtn" aria-label="Tutup panel" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- Header Modal -->
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center mx-auto mb-3 text-amber-300 text-xl">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h3 class="font-serif-elegant text-2xl font-bold text-amber-200">
+                    Kirim Ucapan Personal
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                    Buat tautan khusus dengan nama penerima yang berbeda-beda.
+                </p>
+            </div>
+
+            <!-- Form Input -->
+            <div class="space-y-4">
+                <!-- Input Nama Penerima -->
+                <div>
+                    <label for="inputTo" class="block text-xs font-medium text-amber-200/90 uppercase tracking-wider mb-1.5">
+                        Nama Penerima <span class="text-rose-400">*</span>
+                    </label>
+                    <input type="text" id="inputTo" placeholder="Contoh: Budi Santoso / Keluarga Besar" maxlength="60"
+                        class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-amber-400/25 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 transition-all">
+                </div>
+
+                <!-- Input Nama Pengirim (Opsional) -->
+                <div>
+                    <label for="inputFrom" class="block text-xs font-medium text-amber-200/90 uppercase tracking-wider mb-1.5">
+                        Nama Pengirim <span class="text-slate-400 lowercase font-normal">(opsional)</span>
+                    </label>
+                    <input type="text" id="inputFrom" placeholder="Contoh: Andi" maxlength="50"
+                        class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-amber-400/25 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 transition-all">
+                </div>
+
+                <!-- Pratinjau Link -->
+                <div class="pt-1">
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">
+                        Pratinjau Link Ucapan:
+                    </label>
+                    <div class="flex items-center gap-2 bg-slate-950/70 border border-slate-700/80 rounded-xl p-2">
+                        <input type="text" id="generatedLink" readonly
+                            class="w-full bg-transparent text-amber-200/90 text-xs sm:text-sm px-2 focus:outline-none truncate font-mono">
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Modal -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <button id="copyLinkBtn" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-400/30 text-amber-200 font-semibold text-sm transition-all active:scale-95 cursor-pointer">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Salin Link</span>
+                    </button>
+
+                    <button id="whatsappBtn" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-900/40 transition-all active:scale-95 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Bagikan ke WA</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Notifikasi Toast (Menggantikan alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-full bg-amber-400 text-slate-950 font-semibold text-sm shadow-2xl flex items-center gap-2 opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMessage">Link berhasil disalin!</span>
+    </div>
+
+    <!-- Script Utama -->
+    <script>
+        /* =========================================================
+           1. MANAJEMEN PARAMETER URL & PERSONALISASI
+           ========================================================= */
+        const urlParams = new URLSearchParams(window.location.search);
+        // Mendukung parameter ?to= atau ?kepada=
+        const rawTo = urlParams.get('to') || urlParams.get('kepada');
+        const rawFrom = urlParams.get('from') || urlParams.get('dari');
+
+        const recipientNameEl = document.getElementById('recipientNameDisplay');
+        const senderContainerEl = document.getElementById('senderContainer');
+        const senderNameEl = document.getElementById('senderNameDisplay');
+
+        // Sanitasi teks sederhana dengan textContent untuk mencegah XSS
+        const recipientName = rawTo && rawTo.trim() !== '' ? rawTo.trim() : 'Sahabat';
+        recipientNameEl.textContent = recipientName;
+        document.title = `Selamat Tahun Baru 2027, ${recipientName}!`;
+
+        if (rawFrom && rawFrom.trim() !== '') {
+            senderNameEl.textContent = rawFrom.trim();
+            senderContainerEl.classList.remove('hidden');
+        }
+
+        /* =========================================================
+           2. LOGIKA MODAL PEMBUAT LINK & BERBAGI
+           ========================================================= */
+        const shareModal = document.getElementById('shareModal');
+        const modalCard = document.getElementById('modalCard');
+        const openModalBtn = document.getElementById('openModalBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const inputTo = document.getElementById('inputTo');
+        const inputFrom = document.getElementById('inputFrom');
+        const generatedLinkInput = document.getElementById('generatedLink');
+        const copyLinkBtn = document.getElementById('copyLinkBtn');
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        let toastTimeout;
+
+        // Fungsi membuat URL berdasarkan input
+        function updateGeneratedLink() {
+            const baseUrl = window.location.origin + window.location.pathname;
+            const params = new URLSearchParams();
+
+            const toVal = inputTo.value.trim();
+            const fromVal = inputFrom.value.trim();
+
+            if (toVal) {
+                params.set('to', toVal);
+            } else {
+                params.set('to', 'Sahabat');
+            }
+
+            if (fromVal) {
+                params.set('from', fromVal);
+            }
+
+            generatedLinkInput.value = `${baseUrl}?${params.toString()}`;
+        }
+
+        // Fungsi menampilkan notifikasi Toast
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 2800);
+        }
+
+        // Buka Modal
+        function openModal() {
+            updateGeneratedLink();
+            shareModal.classList.remove('hidden');
+            shareModal.classList.add('flex');
+            // Sedikit jeda agar transisi CSS berjalan mulus
+            requestAnimationFrame(() => {
+                shareModal.classList.remove('opacity-0');
+                modalCard.classList.remove('scale-95');
+                modalCard.classList.add('scale-100');
+            });
+            inputTo.focus();
+        }
+
+        // Tutup Modal
+        function closeModal() {
+            shareModal.classList.add('opacity-0');
+            modalCard.classList.remove('scale-100');
+            modalCard.classList.add('scale-95');
+            setTimeout(() => {
+                shareModal.classList.add('hidden');
+                shareModal.classList.remove('flex');
+            }, 300);
+        }
+
+        openModalBtn.addEventListener('click', openModal);
+        closeModalBtn.addEventListener('click', closeModal);
+        shareModal.addEventListener('click', (e) => {
+            if (e.target === shareModal) closeModal();
+        });
+
+        // Update link secara real-time saat mengetik
+        inputTo.addEventListener('input', updateGeneratedLink);
+        inputFrom.addEventListener('input', updateGeneratedLink);
+
+        // Salin Link menggunakan metode yang kompatibel di semua browser & iFrame
+        copyLinkBtn.addEventListener('click', () => {
+            try {
+                generatedLinkInput.select();
+                generatedLinkInput.setSelectionRange(0, 99999);
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast('Link berhasil disalin!');
+                } else {
+                    showToast('Silakan salin link secara manual.');
+                }
+            } catch (err) {
+                showToast('Gagal menyalin link.');
+            }
+            window.getSelection()?.removeAllRanges();
+        });
+
+        // Bagikan ke WhatsApp
+        whatsappBtn.addEventListener('click', () => {
+            const toVal = inputTo.value.trim() || 'Sahabat';
+            const fromVal = inputFrom.value.trim();
+            const link = generatedLinkInput.value;
+
+            let message = `Halo *${toVal}*,\n\nSelamat Tahun Baru 2027! Ada kartu ucapan spesial untukmu. Buka di sini ya:\n${link}`;
+            if (fromVal) {
+                message += `\n\nSalam hangat,\n*${fromVal}*`;
+            }
+
+            const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        /* =========================================================
+           3. ANIMASI KEMBANG API REALISTIS (HTML5 CANVAS)
+           ========================================================= */
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let cw = window.innerWidth;
+        let ch = window.innerHeight;
+        let fireworks = [];
+        let particles = [];
+        let timerTotal = 55;
+        let timerTick = 0;
+
+        // Menyesuaikan ukuran canvas dengan layar
+        function resizeCanvas() {
+            cw = window.innerWidth;
+            ch = window.innerHeight;
+            canvas.width = cw;
+            canvas.height = ch;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function random(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        function calculateDistance(p1x, p1y, p2x, p2y) {
+            const xDist = p1x - p2x;
+            const yDist = p1y - p2y;
+            return Math.sqrt(xDist * xDist + yDist * yDist);
+        }
+
+        // Palet warna kembang api mewah (Emas, Sampanye, Perak, Biru Malam, Mawar Emas)
+        const luxuryHues = [45, 50, 38, 28, 195, 330, 15];
+
+        class Firework {
+            constructor(sx, sy, tx, ty) {
+                this.x = sx;
+                this.y = sy;
+                this.sx = sx;
+                this.sy = sy;
+                this.tx = tx;
+                this.ty = ty;
+                this.distanceToTarget = calculateDistance(sx, sy, tx, ty);
+                this.distanceTraveled = 0;
+                this.coordinates = [];
+                this.coordinateCount = 3;
+                while (this.coordinateCount--) {
+                    this.coordinates.push([this.x, this.y]);
+                }
+                this.angle = Math.atan2(ty - sy, tx - sx);
+                this.speed = 3.2;
+                this.acceleration = 1.045;
+                this.brightness = random(60, 80);
+                this.hue = luxuryHues[Math.floor(Math.random() * luxuryHues.length)];
+            }
+
+            update(index) {
+                this.coordinates.pop();
+                this.coordinates.unshift([this.x, this.y]);
+
+                this.speed *= this.acceleration;
+                const vx = Math.cos(this.angle) * this.speed;
+                const vy = Math.sin(this.angle) * this.speed;
+                this.distanceTraveled = calculateDistance(this.sx, this.sy, this.x + vx, this.y + vy);
+
+                if (this.distanceTraveled >= this.distanceToTarget) {
+                    createParticles(this.tx, this.ty, this.hue);
+                    fireworks.splice(index, 1);
+                } else {
+                    this.x += vx;
+                    this.y += vy;
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.moveTo(
+                    this.coordinates[this.coordinates.length - 1][0],
+                    this.coordinates[this.coordinates.length - 1][1]
+                );
+                ctx.lineTo(this.x, this.y);
+                ctx.strokeStyle = `hsl(${this.hue}, 100%, ${this.brightness}%)`;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+        }
+
+        class Particle {
+            constructor(x, y, hue) {
+                this.x = x;
+                this.y = y;
+                this.coordinates = [];
+                this.coordinateCount = 5;
+                while (this.coordinateCount--) {
+                    this.coordinates.push([this.x, this.y]);
+                }
+                this.angle = random(0, Math.PI * 2);
+                this.speed = random(1.5, 9.5);
+                this.friction = 0.955;
+                this.gravity = 0.85;
+                this.hue = random(hue - 18, hue + 18);
+                this.brightness = random(55, 90);
+                this.alpha = 1;
+                this.decay = random(0.012, 0.026);
+            }
+
+            update(index) {
+                this.coordinates.pop();
+                this.coordinates.unshift([this.x, this.y]);
+                this.speed *= this.friction;
+                this.x += Math.cos(this.angle) * this.speed;
+                this.y += Math.sin(this.angle) * this.speed + this.gravity;
+                this.alpha -= this.decay;
+
+                if (this.alpha <= this.decay) {
+                    particles.splice(index, 1);
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.moveTo(
+                    this.coordinates[this.coordinates.length - 1][0],
+                    this.coordinates[this.coordinates.length - 1][1]
+                );
+                ctx.lineTo(this.x, this.y);
+                ctx.strokeStyle = `hsla(${this.hue}, 100%, ${this.brightness}%, ${this.alpha})`;
+                ctx.lineWidth = random(1.2, 2.2);
+                ctx.stroke();
+            }
+        }
+
+        function createParticles(x, y, hue) {
+            const particleCount = cw < 640 ? 45 : 70;
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle(x, y, hue));
+            }
+        }
+
+        function animateLoop() {
+            requestAnimationFrame(animateLoop);
+
+            // Efek jejak cahaya kembang api yang lembut
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+            ctx.fillRect(0, 0, cw, ch);
+
+            ctx.globalCompositeOperation = 'lighter';
+
+            let i = fireworks.length;
+            while (i--) {
+                fireworks[i].draw();
+                fireworks[i].update(i);
+            }
+
+            let j = particles.length;
+            while (j--) {
+                particles[j].draw();
+                particles[j].update(j);
+            }
+
+            // Peluncuran otomatis secara berkala
+            if (timerTick >= timerTotal) {
+                const startX = random(cw * 0.2, cw * 0.8);
+                const targetX = random(cw * 0.1, cw * 0.9);
+                const targetY = random(ch * 0.1, ch * 0.48);
+                fireworks.push(new Firework(startX, ch, targetX, targetY));
+                timerTick = 0;
+                timerTotal = random(40, 85);
+            } else {
+                timerTick++;
+            }
+        }
+
+        // Interaksi klik atau sentuh layar untuk meluncurkan kembang api
+        function launchAtPosition(clientX, clientY) {
+            fireworks.push(new Firework(random(cw * 0.3, cw * 0.7), ch, clientX, clientY));
+        }
+
+        canvas.addEventListener('click', (e) => {
+            launchAtPosition(e.clientX, e.clientY);
+        });
+
+        canvas.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches.length > 0) {
+                launchAtPosition(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        // Mulai animasi saat halaman selesai dimuat
+        window.onload = function () {
+            // Luncurkan 2 kembang api pembuka
+            fireworks.push(new Firework(cw * 0.35, ch, cw * 0.3, ch * 0.28));
+            fireworks.push(new Firework(cw * 0.65, ch, cw * 0.7, ch * 0.25));
+            animateLoop();
+        };
+    </script>
+</body>
+</html>
